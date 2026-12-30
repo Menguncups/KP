@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PalmEye — Pemantauan Kesehatan Sawit PTPN IV Regional III</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Full-bleed photographic hero */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: #08120c;
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(8, 17, 12, 0.56) 0%, rgba(8, 17, 12, 0.08) 38%, rgba(8, 17, 12, 0.52) 72%, rgba(11, 23, 17, 0.96) 100%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 120px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+      gap: 40px;
+      align-items: end;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6.4vw, 5.2rem);
+      font-weight: 400;
+      line-height: 1.01;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: #e6d4ad;
+    }
+
+    .hero-aside {
+      padding-bottom: 8px;
+    }
+
+    .hero-aside p {
+      margin: 0 0 24px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: rgba(243, 241, 234, 0.88);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* Quiet data band (no box cards) */
+    .data-band {
+      border-bottom: 1px solid var(--line);
+      padding: 36px 0;
+    }
+
+    .data-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .data-cell-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .data-cell-value {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+      font-weight: 400;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .data-cell-note {
+      font-size: 0.78rem;
+      color: var(--ink-dim);
+      margin-top: 4px;
+    }
+
+    /* Editorial asymmetric intro + photo split */
+    .split-section {
+      padding: 88px 0;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 64px;
+      align-items: start;
+    }
+
+    .split-lead h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .split-lead p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+      max-width: 44ch;
+    }
+
+    /* Ledger list for 3 KCV modules (replaces copy-paste icon cards) */
+    .module-ledger {
+      border-top: 1px solid var(--line);
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 20px;
+      align-items: start;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ledger-index {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--ink-dim);
+      padding-top: 2px;
+    }
+
+    .ledger-body h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ledger-body p {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    .ledger-file {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-dim);
+    }
+
+    /* Closing strip */
+    .closing {
+      padding: 64px 0 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+    }
+
+    .closing h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      max-width: 18ch;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .split-section {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .hero-content {
+        padding-bottom: 44px;
+      }
+
+      .data-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .split-section {
+        padding: 56px 0;
+      }
+
+      .ledger-row {
+        grid-template-columns: 32px 1fr;
+        gap: 14px;
+      }
+
+      .ledger-row .status-label {
+        grid-column: 2;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="siteHeader" class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="wordmark">
+        <span class="wordmark-main">PalmEye</span>
+        <span class="wordmark-region">PTPN IV Regional III</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigasi utama">
+        <a href="index.html" class="active">Beranda</a>
+        <a href="pengujian.html">Pengujian</a>
+        <a href="pengujian.html#riwayat">Riwayat</a>
+      </nav>
+
+      <div id="apiStatus" class="api-status">
+        <span class="api-dot" aria-hidden="true"></span>
+        <span id="apiStatusText">Memeriksa API</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img
+        src="assets/hero-palm.jpg"
+        alt="Hamparan kanopi kebun kelapa sawit dari udara saat matahari terbit"
+        class="hero-img"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="wrap hero-grid">
+          <h1>
+            Kesehatan <em>sawit</em>,<br />
+            terbaca dari udara.
+          </h1>
+          <div class="hero-aside">
+            <p>
+              Monitoring berkala foto drone per afdeling dan blok. Deteksi kanopi dengan YOLO11, koordinat GPS dari metadata EXIF, dan catatan perbandingan antar-periode.
+            </p>
+            <div class="hero-actions">
+              <a href="pengujian.html" class="btn btn-primary">Mulai pengujian</a>
+              <a href="pengujian.html#riwayat" class="text-link">Lihat riwayat periode</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="data-band" aria-label="Ringkasan data tersimpan">
+      <div class="wrap data-row">
+        <div>
+          <div class="data-cell-label">Batch tercatat</div>
+          <div id="statBatches" class="data-cell-value">-</div>
+          <div class="data-cell-note">Dari data/history.json</div>
+        </div>
+        <div>
+          <div class="data-cell-label">Foto drone dianalisis</div>
+          <div id="statImages" class="data-cell-value">-</div>
+          <div class="data-cell-note">Seluruh periode</div>
+        </div>
+        <div>
+          <div class="data-cell-label">Total deteksi</div>
+          <div id="statDetections" class="data-cell-value">-</div>
+          <div class="data-cell-note">Kanopi terdeteksi</div>
+        </div>
+        <div>
+          <div class="data-cell-label">Model YOLO11</div>
+          <div id="statModel" class="data-cell-value">-</div>
+          <div id="statModelNote" class="data-cell-note">models/best.pt</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap split-section" aria-labelledby="modulesHeading">
+      <div class="split-lead">
+        <h2 id="modulesHeading">Tiga modul visi komputer dalam satu alur kerja kebun.</h2>
+        <p>
+          Bagian deteksi kanopi sudah berjalan penuh dengan bobot YOLO11 Anda. Dua modul berikutnya disiapkan terpisah agar mudah dikembangkan paralel per anggota tim tanpa menyentuh endpoint utama.
+        </p>
+      </div>
+
+      <div class="module-ledger">
+        <div class="ledger-row">
+          <div class="ledger-index">01</div>
+          <div class="ledger-body">
+            <h3>Deteksi dan klasifikasi kesehatan kanopi</h3>
+            <p>Menjalankan YOLO11 bounding box pada batch foto drone, menyimpan gambar anotasi ke folder outputs, lalu menghitung jumlah pohon per kelas.</p>
+            <div class="ledger-file">backend/modules/canopy_detection.py</div>
+          </div>
+          <span id="mod1State" class="status-label active">Aktif</span>
+        </div>
+
+        <div class="ledger-row">
+          <div class="ledger-index">02</div>
+          <div class="ledger-body">
+            <h3>Segmentasi tajuk, pokok kosong, dan sisipan</h3>
+            <p>Kerangka integrasi untuk memetakan luas tajuk sawit serta mengidentifikasi titik pokok kosong yang perlu tanaman sisipan.</p>
+            <div class="ledger-file">backend/modules/crown_segmentation.py</div>
+          </div>
+          <span class="status-label planned">Tahap berikut</span>
+        </div>
+
+        <div class="ledger-row">
+          <div class="ledger-index">03</div>
+          <div class="ledger-body">
+            <h3>Segmentasi gulma dan evaluasi selisih periode</h3>
+            <p>Kerangka segmentasi gulma lapangan. Fungsi penghitung selisih jumlah deteksi antar-periode untuk afdeling dan blok yang sama sudah aktif.</p>
+            <div class="ledger-file">backend/modules/weed_evaluation.py</div>
+          </div>
+          <span class="status-label planned">Delta aktif</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="closing">
+        <h2>Siap menguji batch foto drone hari ini?</h2>
+        <a href="pengujian.html" class="btn btn-primary">Buka halaman pengujian</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>PalmEye, monitoring berkala kesehatan sawit PTPN IV Regional III.</span>
+      <span>API: <code>http://127.0.0.1:8000</code></span>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE = "http://127.0.0.1:8000";
+    const header = document.getElementById("siteHeader");
+
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("solid", window.scrollY > 40);
+    }, { passive: true });
+
+    async function loadStatus() {
+      const statusEl = document.getElementById("apiStatus");
+      const statusText = document.getElementById("apiStatusText");
+      const statModel = document.getElementById("statModel");
+      const statModelNote = document.getElementById("statModelNote");
+      const mod1State = document.getElementById("mod1State");
+
+      try {
+        const res = await fetch(`${API_BASE}/health`);
+        if (!res.ok) throw new Error("offline");
+        const data = await res.json();
+
+        if (data.model_loaded) {
+          statusEl.className = "api-status ok";
+          statusText.textContent = "API siap";
+          statModel.textContent = "Siap";
+          statModelNote.textContent = "best.pt termuat";
+          mod1State.className = "status-label active";
+          mod1State.textContent = "Aktif";
+        } else {
+          statusEl.className = "api-status warn";
+          statusText.textContent = "Model belum ada";
+          statModel.textContent = "Kosong";
+          statModelNote.textContent = "Letakkan models/best.pt";
+          mod1State.className = "status-label missing";
+          mod1State.textContent = "Model belum ada";
+        }
+      } catch {
+        statusEl.className = "api-status err";
+        statusText.textContent = "API offline";
+        statModel.textContent = "Offline";
+        statModelNote.textContent = "Jalankan uvicorn app:app";
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/api/history`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const history = Array.isArray(data.history) ? data.history : [];
+        const imgs = history.reduce((sum, r) => sum + (Number(r.image_count) || 0), 0);
+        const dets = history.reduce((sum, r) => sum + (Number(r.total_detections) || 0), 0);
+
+        document.getElementById("statBatches").textContent = history.length.toLocaleString("id-ID");
+        document.getElementById("statImages").textContent = imgs.toLocaleString("id-ID");
+        document.getElementById("statDetections").textContent = dets.toLocaleString("id-ID");
+      } catch {
+        // Biarkan tanda "-" saat API tidak aktif (tanpa angka fiktif)
+      }
+    }
+
+    loadStatus();
+  </script>
+</body>
+</html>

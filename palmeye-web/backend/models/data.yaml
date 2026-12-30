@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 6
+names: ['5', 'Grass', 'healthy', 'immature', 'stressed', 'unhealthy']
+
+roboflow:
+  workspace: oil-palm-health-detection
+  project: oil-palm-tree-health-detection
+  version: 1
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/oil-palm-health-detection/oil-palm-tree-health-detection/dataset/1
