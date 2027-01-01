@@ -1,1 +1,825 @@
-[]
+[
+  {
+    "id": "20261231_014640_3b9e07",
+    "timestamp": "2026-12-31T01:46:41.709189+00:00",
+    "afdeling": "A",
+    "blok": "A1",
+    "periode": "2026-12",
+    "conf": 0.25,
+    "image_count": 1,
+    "total_detections": 0,
+    "total_per_class": {},
+    "gps_count": 0,
+    "items": [
+      {
+        "filename": "aerial-shot-lush-dense-oil-260nw-2631485093.webp",
+        "stored_filename": "20261231_014640_3b9e07_01_aerial-shot-lush-dense-oil-260nw-2631485093.webp",
+        "output_filename": "20261231_014640_3b9e07_01_aerial-shot-lush-dense-oil-260nw-2631485093_bbox.jpg",
+        "output_url": "/outputs/20261231_014640_3b9e07_01_aerial-shot-lush-dense-oil-260nw-2631485093_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {},
+        "total_detections": 0
+      }
+    ],
+    "delta_vs_previous": null
+  },
+  {
+    "id": "20261231_020311_0c1541",
+    "timestamp": "2026-12-31T02:03:13.319285+00:00",
+    "afdeling": "A",
+    "blok": "A1",
+    "periode": "2026-12",
+    "conf": 0.25,
+    "image_count": 1,
+    "total_detections": 0,
+    "total_per_class": {},
+    "gps_count": 0,
+    "items": [
+      {
+        "filename": "aerial-shot-lush-dense-oil-260nw-2631485093.webp",
+        "stored_filename": "20261231_020311_0c1541_01_aerial-shot-lush-dense-oil-260nw-2631485093.webp",
+        "output_filename": "20261231_020311_0c1541_01_aerial-shot-lush-dense-oil-260nw-2631485093_bbox.jpg",
+        "output_url": "/outputs/20261231_020311_0c1541_01_aerial-shot-lush-dense-oil-260nw-2631485093_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {},
+        "total_detections": 0
+      }
+    ],
+    "delta_vs_previous": {
+      "previous_periode": "2026-12",
+      "previous_id": "20261231_014640_3b9e07",
+      "delta_total": 0,
+      "delta_per_class": {}
+    }
+  },
+  {
+    "id": "20261231_025332_d0f227",
+    "timestamp": "2026-12-31T02:53:32.601295+00:00",
+    "afdeling": "A",
+    "blok": "A4",
+    "periode": "2026-12",
+    "conf": 0.25,
+    "image_count": 1,
+    "total_detections": 0,
+    "total_per_class": {},
+    "gps_count": 0,
+    "items": [
+      {
+        "filename": "aerial-shot-lush-dense-oil-260nw-2631485093.webp",
+        "stored_filename": "20261231_025332_d0f227_01_aerial-shot-lush-dense-oil-260nw-2631485093.webp",
+        "output_filename": "20261231_025332_d0f227_01_aerial-shot-lush-dense-oil-260nw-2631485093_bbox.jpg",
+        "output_url": "/outputs/20261231_025332_d0f227_01_aerial-shot-lush-dense-oil-260nw-2631485093_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {},
+        "total_detections": 0
+      }
+    ],
+    "delta_vs_previous": null
+  },
+  {
+    "id": "20261231_025339_afb8e4",
+    "timestamp": "2026-12-31T02:53:39.139031+00:00",
+    "afdeling": "A",
+    "blok": "A4",
+    "periode": "2026-12",
+    "conf": 0.25,
+    "image_count": 1,
+    "total_detections": 0,
+    "total_per_class": {},
+    "gps_count": 0,
+    "items": [
+      {
+        "filename": "aerial-shot-lush-dense-oil-260nw-2631485093.webp",
+        "stored_filename": "20261231_025339_afb8e4_01_aerial-shot-lush-dense-oil-260nw-2631485093.webp",
+        "output_filename": "20261231_025339_afb8e4_01_aerial-shot-lush-dense-oil-260nw-2631485093_bbox.jpg",
+        "output_url": "/outputs/20261231_025339_afb8e4_01_aerial-shot-lush-dense-oil-260nw-2631485093_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {},
+        "total_detections": 0
+      }
+    ],
+    "delta_vs_previous": {
+      "previous_periode": "2026-12",
+      "previous_id": "20261231_025332_d0f227",
+      "delta_total": 0,
+      "delta_per_class": {}
+    }
+  },
+  {
+    "id": "20261231_025605_13b46d",
+    "timestamp": "2026-12-31T02:56:05.731930+00:00",
+    "afdeling": "A",
+    "blok": "A2",
+    "periode": "2026-12",
+    "conf": 0.25,
+    "image_count": 1,
+    "total_detections": 0,
+    "total_per_class": {},
+    "gps_count": 0,
+    "items": [
+      {
+        "filename": "target-replanting-kebun-kelapa-sawit-158cl-dom.jpg",
+        "stored_filename": "20261231_025605_13b46d_01_target-replanting-kebun-kelapa-sawit-158cl-dom.jpg",
+        "output_filename": "20261231_025605_13b46d_01_target-replanting-kebun-kelapa-sawit-158cl-dom_bbox.jpg",
+        "output_url": "/outputs/20261231_025605_13b46d_01_target-replanting-kebun-kelapa-sawit-158cl-dom_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {},
+        "total_detections": 0
+      }
+    ],
+    "delta_vs_previous": null
+  },
+  {
+    "id": "20261231_032034_5dd4be",
+    "timestamp": "2026-12-31T03:20:48.229581+00:00",
+    "afdeling": "A",
+    "blok": "A2",
+    "periode": "2026-12",
+    "conf": 0.25,
+    "image_count": 1,
+    "total_detections": 33,
+    "total_per_class": {
+      "healthy": 33
+    },
+    "gps_count": 0,
+    "items": [
+      {
+        "filename": "target-replanting-kebun-kelapa-sawit-158cl-dom.jpg",
+        "stored_filename": "20261231_032034_5dd4be_01_target-replanting-kebun-kelapa-sawit-158cl-dom.jpg",
+        "output_filename": "20261231_032034_5dd4be_01_target-replanting-kebun-kelapa-sawit-158cl-dom_bbox.jpg",
+        "output_url": "/outputs/20261231_032034_5dd4be_01_target-replanting-kebun-kelapa-sawit-158cl-dom_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "healthy": 33
+        },
+        "total_detections": 33
+      }
+    ],
+    "delta_vs_previous": {
+      "previous_periode": "2026-12",
+      "previous_id": "20261231_025605_13b46d",
+      "delta_total": 33,
+      "delta_per_class": {
+        "healthy": 33
+      }
+    }
+  },
+  {
+    "id": "20261231_033144_a48ca4",
+    "timestamp": "2026-12-31T03:31:47.923950+00:00",
+    "afdeling": "A",
+    "blok": "A2",
+    "periode": "2026-12",
+    "conf": 0.25,
+    "image_count": 1,
+    "total_detections": 33,
+    "total_per_class": {
+      "healthy": 33
+    },
+    "gps_count": 0,
+    "items": [
+      {
+        "filename": "target-replanting-kebun-kelapa-sawit-158cl-dom.jpg",
+        "stored_filename": "20261231_033144_a48ca4_01_target-replanting-kebun-kelapa-sawit-158cl-dom.jpg",
+        "output_filename": "20261231_033144_a48ca4_01_target-replanting-kebun-kelapa-sawit-158cl-dom_bbox.jpg",
+        "output_url": "/outputs/20261231_033144_a48ca4_01_target-replanting-kebun-kelapa-sawit-158cl-dom_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "healthy": 33
+        },
+        "total_detections": 33
+      }
+    ],
+    "delta_vs_previous": {
+      "previous_periode": "2026-12",
+      "previous_id": "20261231_032034_5dd4be",
+      "delta_total": 0,
+      "delta_per_class": {
+        "healthy": 0
+      }
+    }
+  },
+  {
+    "id": "20261231_033223_a2578d",
+    "timestamp": "2026-12-31T03:32:23.461432+00:00",
+    "afdeling": "A",
+    "blok": "A2",
+    "periode": "2026-12",
+    "conf": 0.25,
+    "image_count": 1,
+    "total_detections": 106,
+    "total_per_class": {
+      "unhealthy": 105,
+      "stressed": 1
+    },
+    "gps_count": 0,
+    "items": [
+      {
+        "filename": "Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2022_08_19-14_13_15_46ff9dd4f841cd3faec69443fecc581d_960x640_thumb.webp",
+        "stored_filename": "20261231_033223_a2578d_01_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2.webp",
+        "output_filename": "20261231_033223_a2578d_01_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2_bbox.jpg",
+        "output_url": "/outputs/20261231_033223_a2578d_01_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 105,
+          "stressed": 1
+        },
+        "total_detections": 106
+      }
+    ],
+    "delta_vs_previous": {
+      "previous_periode": "2026-12",
+      "previous_id": "20261231_033144_a48ca4",
+      "delta_total": 73,
+      "delta_per_class": {
+        "healthy": -33,
+        "stressed": 1,
+        "unhealthy": 105
+      }
+    }
+  },
+  {
+    "id": "20261231_033858_620f51",
+    "timestamp": "2026-12-31T03:38:59.169926+00:00",
+    "afdeling": "A",
+    "blok": "A2",
+    "periode": "2026-12",
+    "conf": 0.25,
+    "image_count": 1,
+    "total_detections": 77,
+    "total_per_class": {
+      "unhealthy": 73,
+      "stressed": 4
+    },
+    "gps_count": 0,
+    "items": [
+      {
+        "filename": "8.webp",
+        "stored_filename": "20261231_033858_620f51_01_8.webp",
+        "output_filename": "20261231_033858_620f51_01_8_bbox.jpg",
+        "output_url": "/outputs/20261231_033858_620f51_01_8_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 73,
+          "stressed": 4
+        },
+        "total_detections": 77
+      }
+    ],
+    "delta_vs_previous": {
+      "previous_periode": "2026-12",
+      "previous_id": "20261231_033223_a2578d",
+      "delta_total": -29,
+      "delta_per_class": {
+        "stressed": 3,
+        "unhealthy": -32
+      }
+    }
+  },
+  {
+    "id": "20261231_034013_a71561",
+    "timestamp": "2026-12-31T03:40:13.898184+00:00",
+    "afdeling": "A",
+    "blok": "A67",
+    "periode": "2026-12",
+    "conf": 0.25,
+    "image_count": 5,
+    "total_detections": 713,
+    "total_per_class": {
+      "unhealthy": 671,
+      "stressed": 6,
+      "immature": 3,
+      "healthy": 33
+    },
+    "gps_count": 0,
+    "items": [
+      {
+        "filename": "1.webp",
+        "stored_filename": "20261231_034013_a71561_01_1.webp",
+        "output_filename": "20261231_034013_a71561_01_1_bbox.jpg",
+        "output_url": "/outputs/20261231_034013_a71561_01_1_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 229,
+          "stressed": 1
+        },
+        "total_detections": 230
+      },
+      {
+        "filename": "8.webp",
+        "stored_filename": "20261231_034013_a71561_02_8.webp",
+        "output_filename": "20261231_034013_a71561_02_8_bbox.jpg",
+        "output_url": "/outputs/20261231_034013_a71561_02_8_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 73,
+          "stressed": 4
+        },
+        "total_detections": 77
+      },
+      {
+        "filename": "images.jpg",
+        "stored_filename": "20261231_034013_a71561_03_images.jpg",
+        "output_filename": "20261231_034013_a71561_03_images_bbox.jpg",
+        "output_url": "/outputs/20261231_034013_a71561_03_images_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 264,
+          "immature": 3
+        },
+        "total_detections": 267
+      },
+      {
+        "filename": "Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2022_08_19-14_13_15_46ff9dd4f841cd3faec69443fecc581d_960x640_thumb.webp",
+        "stored_filename": "20261231_034013_a71561_04_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2.webp",
+        "output_filename": "20261231_034013_a71561_04_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2_bbox.jpg",
+        "output_url": "/outputs/20261231_034013_a71561_04_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 105,
+          "stressed": 1
+        },
+        "total_detections": 106
+      },
+      {
+        "filename": "target-replanting-kebun-kelapa-sawit-158cl-dom.jpg",
+        "stored_filename": "20261231_034013_a71561_05_target-replanting-kebun-kelapa-sawit-158cl-dom.jpg",
+        "output_filename": "20261231_034013_a71561_05_target-replanting-kebun-kelapa-sawit-158cl-dom_bbox.jpg",
+        "output_url": "/outputs/20261231_034013_a71561_05_target-replanting-kebun-kelapa-sawit-158cl-dom_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "healthy": 33
+        },
+        "total_detections": 33
+      }
+    ],
+    "delta_vs_previous": null
+  },
+  {
+    "id": "20261231_034835_3f3db8",
+    "timestamp": "2026-12-31T03:48:36.223010+00:00",
+    "afdeling": "A",
+    "blok": "A67",
+    "periode": "2026-12",
+    "conf": 0.15,
+    "image_count": 5,
+    "total_detections": 964,
+    "total_per_class": {
+      "unhealthy": 910,
+      "stressed": 10,
+      "healthy": 34,
+      "immature": 10
+    },
+    "gps_count": 0,
+    "items": [
+      {
+        "filename": "1.webp",
+        "stored_filename": "20261231_034835_3f3db8_01_1.webp",
+        "output_filename": "20261231_034835_3f3db8_01_1_bbox.jpg",
+        "output_url": "/outputs/20261231_034835_3f3db8_01_1_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 251,
+          "stressed": 1
+        },
+        "total_detections": 252
+      },
+      {
+        "filename": "8.webp",
+        "stored_filename": "20261231_034835_3f3db8_02_8.webp",
+        "output_filename": "20261231_034835_3f3db8_02_8_bbox.jpg",
+        "output_url": "/outputs/20261231_034835_3f3db8_02_8_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 81,
+          "stressed": 8,
+          "healthy": 1
+        },
+        "total_detections": 90
+      },
+      {
+        "filename": "images.jpg",
+        "stored_filename": "20261231_034835_3f3db8_03_images.jpg",
+        "output_filename": "20261231_034835_3f3db8_03_images_bbox.jpg",
+        "output_url": "/outputs/20261231_034835_3f3db8_03_images_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 466,
+          "immature": 10
+        },
+        "total_detections": 476
+      },
+      {
+        "filename": "Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2022_08_19-14_13_15_46ff9dd4f841cd3faec69443fecc581d_960x640_thumb.webp",
+        "stored_filename": "20261231_034835_3f3db8_04_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2.webp",
+        "output_filename": "20261231_034835_3f3db8_04_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2_bbox.jpg",
+        "output_url": "/outputs/20261231_034835_3f3db8_04_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 112,
+          "stressed": 1
+        },
+        "total_detections": 113
+      },
+      {
+        "filename": "target-replanting-kebun-kelapa-sawit-158cl-dom.jpg",
+        "stored_filename": "20261231_034835_3f3db8_05_target-replanting-kebun-kelapa-sawit-158cl-dom.jpg",
+        "output_filename": "20261231_034835_3f3db8_05_target-replanting-kebun-kelapa-sawit-158cl-dom_bbox.jpg",
+        "output_url": "/outputs/20261231_034835_3f3db8_05_target-replanting-kebun-kelapa-sawit-158cl-dom_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "healthy": 33
+        },
+        "total_detections": 33
+      }
+    ],
+    "delta_vs_previous": {
+      "previous_periode": "2026-12",
+      "previous_id": "20261231_034013_a71561",
+      "delta_total": 251,
+      "delta_per_class": {
+        "healthy": 1,
+        "immature": 7,
+        "stressed": 4,
+        "unhealthy": 239
+      }
+    }
+  },
+  {
+    "id": "20261231_042550_b1c61c",
+    "timestamp": "2026-12-31T04:25:51.094952+00:00",
+    "afdeling": "A",
+    "blok": "A76",
+    "periode": "2026-12",
+    "conf": 0.8,
+    "image_count": 5,
+    "total_detections": 75,
+    "total_per_class": {
+      "unhealthy": 75
+    },
+    "gps_count": 0,
+    "items": [
+      {
+        "filename": "1.webp",
+        "stored_filename": "20261231_042550_b1c61c_01_1.webp",
+        "output_filename": "20261231_042550_b1c61c_01_1_bbox.jpg",
+        "output_url": "/outputs/20261231_042550_b1c61c_01_1_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 46
+        },
+        "total_detections": 46
+      },
+      {
+        "filename": "8.webp",
+        "stored_filename": "20261231_042550_b1c61c_02_8.webp",
+        "output_filename": "20261231_042550_b1c61c_02_8_bbox.jpg",
+        "output_url": "/outputs/20261231_042550_b1c61c_02_8_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 1
+        },
+        "total_detections": 1
+      },
+      {
+        "filename": "images.jpg",
+        "stored_filename": "20261231_042550_b1c61c_03_images.jpg",
+        "output_filename": "20261231_042550_b1c61c_03_images_bbox.jpg",
+        "output_url": "/outputs/20261231_042550_b1c61c_03_images_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {},
+        "total_detections": 0
+      },
+      {
+        "filename": "Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2022_08_19-14_13_15_46ff9dd4f841cd3faec69443fecc581d_960x640_thumb.webp",
+        "stored_filename": "20261231_042550_b1c61c_04_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2.webp",
+        "output_filename": "20261231_042550_b1c61c_04_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2_bbox.jpg",
+        "output_url": "/outputs/20261231_042550_b1c61c_04_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 28
+        },
+        "total_detections": 28
+      },
+      {
+        "filename": "target-replanting-kebun-kelapa-sawit-158cl-dom.jpg",
+        "stored_filename": "20261231_042550_b1c61c_05_target-replanting-kebun-kelapa-sawit-158cl-dom.jpg",
+        "output_filename": "20261231_042550_b1c61c_05_target-replanting-kebun-kelapa-sawit-158cl-dom_bbox.jpg",
+        "output_url": "/outputs/20261231_042550_b1c61c_05_target-replanting-kebun-kelapa-sawit-158cl-dom_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {},
+        "total_detections": 0
+      }
+    ],
+    "delta_vs_previous": null
+  },
+  {
+    "id": "20261231_042616_fe8a34",
+    "timestamp": "2026-12-31T04:26:16.856145+00:00",
+    "afdeling": "A",
+    "blok": "A76",
+    "periode": "2026-12",
+    "conf": 0.1,
+    "image_count": 5,
+    "total_detections": 1166,
+    "total_per_class": {
+      "unhealthy": 1094,
+      "stressed": 15,
+      "healthy": 37,
+      "immature": 20
+    },
+    "gps_count": 0,
+    "items": [
+      {
+        "filename": "1.webp",
+        "stored_filename": "20261231_042616_fe8a34_01_1.webp",
+        "output_filename": "20261231_042616_fe8a34_01_1_bbox.jpg",
+        "output_url": "/outputs/20261231_042616_fe8a34_01_1_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 266,
+          "stressed": 1
+        },
+        "total_detections": 267
+      },
+      {
+        "filename": "8.webp",
+        "stored_filename": "20261231_042616_fe8a34_02_8.webp",
+        "output_filename": "20261231_042616_fe8a34_02_8_bbox.jpg",
+        "output_url": "/outputs/20261231_042616_fe8a34_02_8_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 87,
+          "stressed": 12,
+          "healthy": 4
+        },
+        "total_detections": 103
+      },
+      {
+        "filename": "images.jpg",
+        "stored_filename": "20261231_042616_fe8a34_03_images.jpg",
+        "output_filename": "20261231_042616_fe8a34_03_images_bbox.jpg",
+        "output_url": "/outputs/20261231_042616_fe8a34_03_images_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 620,
+          "immature": 20
+        },
+        "total_detections": 640
+      },
+      {
+        "filename": "Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2022_08_19-14_13_15_46ff9dd4f841cd3faec69443fecc581d_960x640_thumb.webp",
+        "stored_filename": "20261231_042616_fe8a34_04_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2.webp",
+        "output_filename": "20261231_042616_fe8a34_04_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2_bbox.jpg",
+        "output_url": "/outputs/20261231_042616_fe8a34_04_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 121,
+          "stressed": 1
+        },
+        "total_detections": 122
+      },
+      {
+        "filename": "target-replanting-kebun-kelapa-sawit-158cl-dom.jpg",
+        "stored_filename": "20261231_042616_fe8a34_05_target-replanting-kebun-kelapa-sawit-158cl-dom.jpg",
+        "output_filename": "20261231_042616_fe8a34_05_target-replanting-kebun-kelapa-sawit-158cl-dom_bbox.jpg",
+        "output_url": "/outputs/20261231_042616_fe8a34_05_target-replanting-kebun-kelapa-sawit-158cl-dom_bbox.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "healthy": 33,
+          "stressed": 1
+        },
+        "total_detections": 34
+      }
+    ],
+    "delta_vs_previous": {
+      "previous_periode": "2026-12",
+      "previous_id": "20261231_042550_b1c61c",
+      "delta_total": 1091,
+      "delta_per_class": {
+        "healthy": 37,
+        "immature": 20,
+        "stressed": 15,
+        "unhealthy": 1019
+      }
+    }
+  },
+  {
+    "id": "20261231_045514_fc0afe",
+    "timestamp": "2026-12-31T04:55:28.002463+00:00",
+    "afdeling": "A",
+    "blok": "A04",
+    "periode": "2026-12",
+    "conf": 0.25,
+    "image_count": 4,
+    "total_detections": 446,
+    "total_palms": 446,
+    "total_per_class": {
+      "unhealthy": 407,
+      "stressed": 6,
+      "healthy": 33
+    },
+    "replanting": {
+      "empty_area_ratio": 16.2,
+      "occupied_area_ratio": 83.8,
+      "severity": "normal",
+      "needs_replanting": false,
+      "label": "Kerapatan baik",
+      "message": "Sebaran pohon relatif merata dengan area kosong rendah (16.2%)."
+    },
+    "gps_count": 0,
+    "items": [
+      {
+        "filename": "1.webp",
+        "stored_filename": "20261231_045514_fc0afe_01_1.webp",
+        "output_filename": "20261231_045514_fc0afe_01_1_bbox.jpg",
+        "output_url": "/outputs/20261231_045514_fc0afe_01_1_bbox.jpg",
+        "heatmap_filename": "20261231_045514_fc0afe_01_1_heatmap.jpg",
+        "heatmap_url": "/outputs/20261231_045514_fc0afe_01_1_heatmap.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 229,
+          "stressed": 1
+        },
+        "total_detections": 230,
+        "palm_count": 230,
+        "replanting": {
+          "empty_area_ratio": 0.5,
+          "occupied_area_ratio": 99.5,
+          "severity": "normal",
+          "needs_replanting": false,
+          "label": "Kerapatan baik",
+          "message": "Sebaran pohon relatif merata dengan area kosong rendah (0.5%)."
+        }
+      },
+      {
+        "filename": "8.webp",
+        "stored_filename": "20261231_045514_fc0afe_02_8.webp",
+        "output_filename": "20261231_045514_fc0afe_02_8_bbox.jpg",
+        "output_url": "/outputs/20261231_045514_fc0afe_02_8_bbox.jpg",
+        "heatmap_filename": "20261231_045514_fc0afe_02_8_heatmap.jpg",
+        "heatmap_url": "/outputs/20261231_045514_fc0afe_02_8_heatmap.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 73,
+          "stressed": 4
+        },
+        "total_detections": 77,
+        "palm_count": 77,
+        "replanting": {
+          "empty_area_ratio": 3.8,
+          "occupied_area_ratio": 96.2,
+          "severity": "normal",
+          "needs_replanting": false,
+          "label": "Kerapatan baik",
+          "message": "Sebaran pohon relatif merata dengan area kosong rendah (3.8%)."
+        }
+      },
+      {
+        "filename": "Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2022_08_19-14_13_15_46ff9dd4f841cd3faec69443fecc581d_960x640_thumb.webp",
+        "stored_filename": "20261231_045514_fc0afe_03_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2.webp",
+        "output_filename": "20261231_045514_fc0afe_03_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2_bbox.jpg",
+        "output_url": "/outputs/20261231_045514_fc0afe_03_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2_bbox.jpg",
+        "heatmap_filename": "20261231_045514_fc0afe_03_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2_heatmap.jpg",
+        "heatmap_url": "/outputs/20261231_045514_fc0afe_03_Petani_Masih_Belum_Minkmati_Efek_Positif_dari_Kelapa_Sawit-2_heatmap.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "unhealthy": 105,
+          "stressed": 1
+        },
+        "total_detections": 106,
+        "palm_count": 106,
+        "replanting": {
+          "empty_area_ratio": 39.0,
+          "occupied_area_ratio": 61.0,
+          "severity": "critical",
+          "needs_replanting": true,
+          "label": "Prioritas replanting",
+          "message": "Indikasi lahan kosong luas (39.0%). Disarankan evaluasi lapangan untuk penanaman ulang."
+        }
+      },
+      {
+        "filename": "target-replanting-kebun-kelapa-sawit-158cl-dom.jpg",
+        "stored_filename": "20261231_045514_fc0afe_04_target-replanting-kebun-kelapa-sawit-158cl-dom.jpg",
+        "output_filename": "20261231_045514_fc0afe_04_target-replanting-kebun-kelapa-sawit-158cl-dom_bbox.jpg",
+        "output_url": "/outputs/20261231_045514_fc0afe_04_target-replanting-kebun-kelapa-sawit-158cl-dom_bbox.jpg",
+        "heatmap_filename": "20261231_045514_fc0afe_04_target-replanting-kebun-kelapa-sawit-158cl-dom_heatmap.jpg",
+        "heatmap_url": "/outputs/20261231_045514_fc0afe_04_target-replanting-kebun-kelapa-sawit-158cl-dom_heatmap.jpg",
+        "gps": {
+          "lat": null,
+          "lon": null
+        },
+        "counts_per_class": {
+          "healthy": 33
+        },
+        "total_detections": 33,
+        "palm_count": 33,
+        "replanting": {
+          "empty_area_ratio": 21.5,
+          "occupied_area_ratio": 78.5,
+          "severity": "warning",
+          "needs_replanting": true,
+          "label": "Perlu sisipan",
+          "message": "Rasio area kosong mencapai 21.5%. Pertimbangkan penanaman sisipan pada titik renggang."
+        }
+      }
+    ],
+    "delta_vs_previous": null
+  }
+]

@@ -8,6 +8,7 @@ Pembagian 3 modul:
 
 from .canopy_detection import CanopyDetector
 from .crown_segmentation import CrownSegmenter
+from .spatial_analytics import build_replanting_assessment, generate_kde_heatmap_and_replanting
 from .weed_evaluation import WeedEvaluator, compute_period_delta
 
 __all__ = [
@@ -15,4 +16,6 @@ __all__ = [
     "CrownSegmenter",
     "WeedEvaluator",
     "compute_period_delta",
+    "build_replanting_assessment",
+    "generate_kde_heatmap_and_replanting",
 ]

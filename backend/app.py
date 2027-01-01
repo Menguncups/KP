@@ -24,7 +24,9 @@ from modules import (
     CanopyDetector,
     CrownSegmenter,
     WeedEvaluator,
+    build_replanting_assessment,
     compute_period_delta,
+    generate_kde_heatmap_and_replanting,
 )
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -181,6 +183,7 @@ def health_check() -> dict[str, Any]:
         "model_loaded": canopy_detector.is_loaded,
         "model_path": str(MODEL_PATH),
         "classes": list(canopy_detector.class_names.values()),
+        "color_map": canopy_detector.get_color_map(),
         "error": canopy_detector.load_error,
         "modules": [
             {
@@ -269,6 +272,8 @@ async def analyze_batch(
 
         output_name = f"{Path(stored_name).stem}_bbox.jpg"
         output_path = OUTPUTS_DIR / output_name
+        heatmap_name = f"{Path(stored_name).stem}_heatmap.jpg"
+        heatmap_path = OUTPUTS_DIR / heatmap_name
 
         gps = extract_gps_exif(upload_path)
         try:
@@ -276,6 +281,11 @@ async def analyze_batch(
                 image_path=upload_path,
                 output_path=output_path,
                 conf=conf,
+            )
+            spatial = generate_kde_heatmap_and_replanting(
+                image_path=upload_path,
+                heatmap_output_path=heatmap_path,
+                detections=pred["detections"],
             )
         except Exception as exc:
             raise HTTPException(
@@ -292,11 +302,23 @@ async def analyze_batch(
                 "stored_filename": stored_name,
                 "output_filename": output_name,
                 "output_url": f"/outputs/{output_name}",
+                "heatmap_filename": heatmap_name,
+                "heatmap_url": f"/outputs/{heatmap_name}",
                 "gps": gps,
                 "counts_per_class": pred["counts_per_class"],
                 "total_detections": pred["total_detections"],
+                "palm_count": spatial["palm_count"],
+                "replanting": spatial["replanting"],
             }
         )
+
+    total_palms = sum(int(item.get("palm_count", 0)) for item in items)
+    avg_empty_ratio = (
+        sum(float(item["replanting"]["empty_area_ratio"]) for item in items) / len(items)
+        if items
+        else 100.0
+    )
+    batch_replanting = build_replanting_assessment(avg_empty_ratio, total_palms)
 
     record: dict[str, Any] = {
         "id": batch_id,
@@ -307,7 +329,9 @@ async def analyze_batch(
         "conf": round(float(conf), 3),
         "image_count": len(items),
         "total_detections": int(sum(batch_counts.values())),
+        "total_palms": total_palms,
         "total_per_class": dict(batch_counts),
+        "replanting": batch_replanting,
         "gps_count": sum(
             1 for item in items if item["gps"]["lat"] is not None and item["gps"]["lon"] is not None
         ),

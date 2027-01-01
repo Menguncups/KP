@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,8 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <style>
     /* Full-bleed photographic hero */
@@ -206,6 +206,7 @@
     }
 
     @media (max-width: 900px) {
+
       .hero-grid,
       .split-section {
         grid-template-columns: 1fr;
@@ -235,6 +236,7 @@
     }
   </style>
 </head>
+
 <body>
   <header id="siteHeader" class="site-header">
     <div class="wrap header-inner">
@@ -258,14 +260,8 @@
 
   <main>
     <section class="hero">
-      <img
-        src="assets/hero-palm.jpg"
-        alt="Hamparan kanopi kebun kelapa sawit dari udara saat matahari terbit"
-        class="hero-img"
-        width="1600"
-        height="900"
-        fetchpriority="high"
-      />
+      <img src="assets/hero-palm.jpg" alt="Hamparan kanopi kebun kelapa sawit dari udara saat matahari terbit"
+        class="hero-img" width="1600" height="900" fetchpriority="high" />
       <div class="hero-scrim" aria-hidden="true"></div>
 
       <div class="hero-content">
@@ -276,7 +272,8 @@
           </h1>
           <div class="hero-aside">
             <p>
-              Monitoring berkala foto drone per afdeling dan blok. Deteksi kanopi dengan YOLO11, koordinat GPS dari metadata EXIF, dan catatan perbandingan antar-periode.
+              Monitoring berkala foto drone per afdeling dan blok. Deteksi kanopi dengan YOLO11, koordinat GPS dari
+              metadata EXIF, dan catatan perbandingan antar-periode.
             </p>
             <div class="hero-actions">
               <a href="pengujian.html" class="btn btn-primary">Mulai pengujian</a>
@@ -316,7 +313,8 @@
       <div class="split-lead">
         <h2 id="modulesHeading">Tiga modul visi komputer dalam satu alur kerja kebun.</h2>
         <p>
-          Bagian deteksi kanopi sudah berjalan penuh dengan bobot YOLO11 Anda. Dua modul berikutnya disiapkan terpisah agar mudah dikembangkan paralel per anggota tim tanpa menyentuh endpoint utama.
+          Bagian deteksi kanopi sudah berjalan penuh dengan bobot YOLO11 Anda. Dua modul berikutnya disiapkan terpisah
+          agar mudah dikembangkan paralel per anggota tim tanpa menyentuh endpoint utama.
         </p>
       </div>
 
@@ -325,7 +323,8 @@
           <div class="ledger-index">01</div>
           <div class="ledger-body">
             <h3>Deteksi dan klasifikasi kesehatan kanopi</h3>
-            <p>Menjalankan YOLO11 bounding box pada batch foto drone, menyimpan gambar anotasi ke folder outputs, lalu menghitung jumlah pohon per kelas.</p>
+            <p>Menjalankan YOLO11 bounding box pada batch foto drone, menyimpan gambar anotasi ke folder outputs, lalu
+              menghitung jumlah pohon per kelas.</p>
             <div class="ledger-file">backend/modules/canopy_detection.py</div>
           </div>
           <span id="mod1State" class="status-label active">Aktif</span>
@@ -335,7 +334,8 @@
           <div class="ledger-index">02</div>
           <div class="ledger-body">
             <h3>Segmentasi tajuk, pokok kosong, dan sisipan</h3>
-            <p>Kerangka integrasi untuk memetakan luas tajuk sawit serta mengidentifikasi titik pokok kosong yang perlu tanaman sisipan.</p>
+            <p>Kerangka integrasi untuk memetakan luas tajuk sawit serta mengidentifikasi titik pokok kosong yang perlu
+              tanaman sisipan.</p>
             <div class="ledger-file">backend/modules/crown_segmentation.py</div>
           </div>
           <span class="status-label planned">Tahap berikut</span>
@@ -345,7 +345,8 @@
           <div class="ledger-index">03</div>
           <div class="ledger-body">
             <h3>Segmentasi gulma dan evaluasi selisih periode</h3>
-            <p>Kerangka segmentasi gulma lapangan. Fungsi penghitung selisih jumlah deteksi antar-periode untuk afdeling dan blok yang sama sudah aktif.</p>
+            <p>Kerangka segmentasi gulma lapangan. Fungsi penghitung selisih jumlah deteksi antar-periode untuk afdeling
+              dan blok yang sama sudah aktif.</p>
             <div class="ledger-file">backend/modules/weed_evaluation.py</div>
           </div>
           <span class="status-label planned">Delta aktif</span>
@@ -427,6 +428,21 @@
     }
 
     loadStatus();
+
+    // Smooth cross-page navigation fallback when View Transitions API is unavailable
+    if (!("startViewTransition" in document)) {
+      document.querySelectorAll('a[href^="index.html"], a[href^="pengujian.html"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          const href = link.getAttribute("href");
+          if (!href || href.startsWith("#")) return;
+          e.preventDefault();
+          document.body.classList.add("page-leaving");
+          setTimeout(() => { window.location.href = href; }, 140);
+        });
+      });
+    }
   </script>
 </body>
+
 </html>

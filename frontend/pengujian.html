@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,12 +9,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+    rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <style>
     .page-intro {
-      padding: 44px 0 28px;
+      padding: 40px 0 28px;
       border-bottom: 1px solid var(--line);
       margin-bottom: 32px;
       display: flex;
@@ -26,7 +26,7 @@
     .page-intro h1 {
       margin: 0;
       font-family: var(--font-display);
-      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
       font-weight: 400;
       line-height: 1.08;
       letter-spacing: -0.02em;
@@ -42,16 +42,28 @@
     /* Main split workspace */
     .workspace {
       display: grid;
-      grid-template-columns: 360px minmax(0, 1fr);
-      gap: 44px;
+      grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+      gap: 36px;
       align-items: start;
-      margin-bottom: 56px;
+      margin-bottom: 60px;
+    }
+
+    .workspace > * {
+      min-width: 0;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 24px;
     }
 
     .panel-title {
       margin: 0 0 18px;
-      font-size: 0.98rem;
-      font-weight: 600;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 400;
       color: var(--ink);
     }
 
@@ -63,13 +75,17 @@
 
     .row-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 12px;
+    }
+
+    .row-2 > * {
+      min-width: 0;
     }
 
     label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 500;
       color: var(--ink-muted);
       margin-bottom: 6px;
@@ -78,6 +94,7 @@
     input[type="text"],
     input[type="number"] {
       width: 100%;
+      min-width: 0;
       min-height: 44px;
       padding: 0 12px;
       background: var(--surface-sunken);
@@ -94,52 +111,70 @@
       border-color: var(--accent);
     }
 
-    .conf-control {
+    .conf-head {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-height: 44px;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
     }
 
-    .conf-control input[type="range"] {
-      flex: 1;
-      accent-color: var(--accent);
+    .conf-head label {
+      margin-bottom: 0;
     }
 
     .conf-value {
       font-family: var(--font-mono);
       font-size: 0.84rem;
-      color: var(--ink);
-      min-width: 40px;
-      text-align: right;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .conf-slider {
+      width: 100%;
+      min-width: 0;
+      margin: 4px 0 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .conf-hints {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--ink-dim);
+      margin-top: 2px;
     }
 
     .dropzone {
+      display: block;
       width: 100%;
+      margin: 0;
       border: 1px dashed var(--line-strong);
       border-radius: var(--radius);
       background: var(--surface-sunken);
-      padding: 22px 16px;
+      padding: 20px 14px;
       text-align: center;
       color: var(--ink);
-      font-family: inherit;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background 0.16s ease;
     }
 
     .dropzone:hover,
-    .dropzone.dragover {
+    .dropzone.dragover,
+    .file-input:focus-visible + .dropzone {
       border-color: var(--accent);
-      background: var(--surface);
+      background: rgba(217, 160, 67, 0.05);
     }
 
     .dropzone-title {
-      font-size: 0.9rem;
-      font-weight: 500;
+      font-size: 0.89rem;
+      font-weight: 600;
       display: block;
     }
 
     .dropzone-hint {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--ink-dim);
       margin-top: 4px;
       display: block;
@@ -148,14 +183,16 @@
     .file-preview {
       margin-top: 10px;
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--ink-muted);
       text-align: left;
-      max-height: 88px;
+      max-height: 92px;
       overflow-y: auto;
+      line-height: 1.5;
+      word-break: break-word;
     }
 
-    .visually-hidden {
+    .file-input {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -165,61 +202,284 @@
     }
 
     /* Summary area */
+    .summary-panel {
+      display: grid;
+      gap: 24px;
+    }
+
     .summary-head {
       display: flex;
-      align-items: baseline;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
-      padding-bottom: 14px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 22px;
     }
 
     .summary-meta {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .delta-note {
+      font-size: 0.82rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink-muted);
+      padding: 5px 12px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--line);
+      background: var(--surface-sunken);
+      white-space: nowrap;
+    }
+
+    .delta-note.pos {
+      color: var(--ok);
+      border-color: rgba(91, 185, 130, 0.35);
+    }
+
+    .delta-note.neg {
+      color: var(--err);
+      border-color: rgba(224, 122, 109, 0.35);
     }
 
     .metrics-line {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
-      padding-bottom: 22px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 22px;
+      gap: 14px;
+    }
+
+    .metric-box {
+      background: var(--surface-sunken);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      min-width: 0;
     }
 
     .metric-label {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--ink-muted);
     }
 
     .metric-val {
       font-family: var(--font-display);
-      font-size: 2rem;
+      font-size: clamp(1.55rem, 2.4vw, 2rem);
       line-height: 1.15;
       margin-top: 4px;
       font-variant-numeric: tabular-nums;
     }
 
-    .delta-note {
-      font-size: 0.84rem;
+    /* Proportional stacked bar + Census bar chart */
+    .analytics-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .bar-chart {
+      display: grid;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) 74px;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.8rem;
       font-variant-numeric: tabular-nums;
+    }
+
+    .bar-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-sunken);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 300ms ease;
+    }
+
+    .bar-num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    /* Replanting Alert Card */
+    .replanting-card {
+      background: var(--surface-sunken);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+
+    .replanting-card.warning {
+      border-color: rgba(217, 160, 67, 0.45);
+      background: rgba(217, 160, 67, 0.08);
+    }
+
+    .replanting-card.critical {
+      border-color: rgba(224, 122, 109, 0.5);
+      background: rgba(224, 122, 109, 0.09);
+    }
+
+    .replanting-card.normal {
+      border-color: rgba(91, 185, 130, 0.35);
+      background: rgba(91, 185, 130, 0.07);
+    }
+
+    .replanting-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .replanting-ratio {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .replanting-msg {
+      margin: 0;
+      font-size: 0.81rem;
+      line-height: 1.5;
       color: var(--ink-muted);
     }
 
-    .delta-note.pos { color: var(--ok); }
-    .delta-note.neg { color: var(--err); }
+    /* Gallery view toggle + heatmap scale */
+    .heat-scale {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    .heat-gradient {
+      width: 90px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1d4ed8 0%, #22d3ee 35%, #facc15 68%, #dc2626 100%);
+      border: 1px solid var(--line);
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-btn);
+      overflow: hidden;
+      background: var(--surface-sunken);
+    }
+
+    .view-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .view-toggle button.active {
+      background: var(--ink);
+      color: #0b1711;
+    }
+
+    .dist-bar-wrap {
+      display: grid;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .dist-bar {
+      height: 8px;
+      width: 100%;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-sunken);
+      border: 1px solid var(--line);
+      display: flex;
+    }
+
+    .dist-seg {
+      height: 100%;
+      transition: width 280ms ease;
+    }
+
+    .photo-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-dim);
+    }
+
+    .photo-empty-tag {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .photo-empty-tag.warning { color: var(--accent); }
+    .photo-empty-tag.critical { color: var(--err); }
+    .photo-empty-tag.normal { color: var(--ok); }
+
+    @media (max-width: 720px) {
+      .analytics-split {
+        grid-template-columns: 1fr;
+      }
+      .bar-row {
+        grid-template-columns: 80px minmax(0, 1fr) 64px;
+      }
+    }
 
     /* Gallery */
     .section-block {
-      margin-bottom: 56px;
+      margin-bottom: 60px;
     }
 
     .section-top {
       display: flex;
-      align-items: baseline;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
@@ -231,32 +491,55 @@
     .section-top h2 {
       margin: 0;
       font-family: var(--font-display);
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       font-weight: 400;
     }
 
     .section-top p {
-      margin: 0;
+      margin: 4px 0 0;
       font-size: 0.84rem;
       color: var(--ink-muted);
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 24px 20px;
+      gap: 20px;
     }
 
     .photo-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      min-width: 0;
+      transition: border-color 0.16s ease;
+    }
+
+    .photo-item:hover {
+      border-color: var(--line-strong);
     }
 
     .photo-btn {
       padding: 0;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+      border: 0;
+      border-bottom: 1px solid var(--line);
       background: var(--surface-sunken);
       overflow: hidden;
       display: block;
@@ -274,18 +557,44 @@
       transform: scale(1.02);
     }
 
+    .photo-body {
+      padding: 14px 16px;
+      display: grid;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .photo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
     .photo-name {
       font-size: 0.86rem;
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .photo-total {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .photo-gps {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--ink-dim);
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
     }
 
     .photo-gps a {
@@ -313,27 +622,36 @@
 
     .table-wrap {
       overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-variant-numeric: tabular-nums;
+      min-width: 760px;
     }
 
     th,
     td {
       text-align: left;
-      padding: 14px 12px;
+      padding: 13px 14px;
       border-bottom: 1px solid var(--line);
       vertical-align: top;
     }
 
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
     th {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       color: var(--ink-muted);
+      background: rgba(8, 17, 12, 0.55);
       white-space: nowrap;
     }
 
@@ -346,7 +664,6 @@
       text-align: center;
       color: var(--ink-muted);
       font-size: 0.9rem;
-      border-bottom: 1px solid var(--line);
     }
 
     /* Lightbox */
@@ -355,7 +672,7 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(6, 12, 9, 0.92);
+      background: rgba(6, 12, 9, 0.93);
       align-items: center;
       justify-content: center;
       padding: 24px;
@@ -376,7 +693,7 @@
 
     .modal-body img {
       max-width: 100%;
-      max-height: 80vh;
+      max-height: 78vh;
       border-radius: var(--radius);
       border: 1px solid var(--line-strong);
     }
@@ -385,19 +702,43 @@
       font-family: var(--font-mono);
       font-size: 0.82rem;
       color: var(--ink-muted);
+      text-align: center;
     }
 
-    @media (max-width: 960px) {
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 980px) {
       .workspace {
         grid-template-columns: 1fr;
-        gap: 36px;
+        gap: 24px;
       }
+
       .metrics-line {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
+
+    @media (max-width: 520px) {
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+      .panel {
+        padding: 18px;
+      }
+      .table-tools input {
+        width: 100%;
+      }
+    }
   </style>
 </head>
+
 <body>
   <header class="site-header static-header">
     <div class="wrap header-inner">
@@ -423,7 +764,7 @@
     <div class="page-intro">
       <div>
         <h1>Pengujian batch foto drone</h1>
-        <p>Unggah foto per afdeling, blok, dan periode untuk deteksi kanopi YOLO11, pembacaan GPS EXIF, serta rekap antar-periode.</p>
+        <p>Unggah foto per afdeling, blok, dan periode untuk deteksi kanopi YOLO11 dengan penanda warna, pembacaan GPS EXIF, serta rekap antar-periode.</p>
       </div>
       <button id="exportBtn" class="btn btn-outline btn-quiet" type="button">Unduh CSV rekap</button>
     </div>
@@ -431,7 +772,7 @@
     <div id="notice" class="notice" role="alert"></div>
 
     <div class="workspace">
-      <section aria-labelledby="uploadTitle">
+      <section class="panel" aria-labelledby="uploadTitle">
         <h2 id="uploadTitle" class="panel-title">Parameter batch</h2>
         <form id="analyzeForm" class="upload-form">
           <div class="row-2">
@@ -445,67 +786,90 @@
             </div>
           </div>
 
-          <div class="row-2">
-            <div>
-              <label for="periode">Periode</label>
-              <input id="periode" name="periode" type="text" placeholder="YYYY-MM" required />
+          <div>
+            <label for="periode">Periode</label>
+            <input id="periode" name="periode" type="text" placeholder="YYYY-MM" required />
+          </div>
+
+          <div>
+            <div class="conf-head">
+              <label for="confRange">Batas confidence</label>
+              <span id="confValue" class="conf-value">0.25</span>
             </div>
-            <div>
-              <label for="confRange">Confidence</label>
-              <div class="conf-control">
-                <input id="confRange" type="range" min="0.05" max="0.95" step="0.05" value="0.25" />
-                <span id="confValue" class="conf-value">0.25</span>
-              </div>
-              <input id="conf" name="conf" type="hidden" value="0.25" />
+            <input id="confRange" class="conf-slider" type="range" min="0.05" max="0.95" step="0.05" value="0.25" />
+            <div class="conf-hints">
+              <span>Lebih sensitif (0.05)</span>
+              <span>Lebih ketat (0.95)</span>
             </div>
+            <input id="conf" name="conf" type="hidden" value="0.25" />
           </div>
 
           <div>
             <label for="files">Foto drone</label>
-            <input id="files" name="files" class="visually-hidden" type="file" accept="image/*" multiple required />
-            <button id="dropzone" class="dropzone" type="button">
+            <input id="files" name="files" class="file-input" type="file" accept="image/*" multiple required />
+            <label id="dropzone" for="files" class="dropzone">
               <span class="dropzone-title">Pilih atau seret foto ke sini</span>
-              <span class="dropzone-hint">JPG, PNG, WEBP, TIF. Mendukung upload banyak foto sekaligus.</span>
+              <span class="dropzone-hint">JPG, PNG, WEBP, TIF. Mendukung multi-upload.</span>
               <div id="filePreview" class="file-preview"></div>
-            </button>
+            </label>
           </div>
 
           <button id="submitBtn" class="btn btn-primary" type="submit">Analisis batch</button>
         </form>
       </section>
 
-      <section aria-labelledby="summaryTitle">
+      <section class="panel summary-panel" aria-labelledby="summaryTitle">
         <div class="summary-head">
           <div>
             <h2 id="summaryTitle" class="panel-title" style="margin: 0;">Ringkasan hasil</h2>
             <div id="summaryMeta" class="summary-meta">Belum ada batch yang dipilih.</div>
           </div>
-          <div id="deltaNote" class="delta-note"></div>
+          <div id="deltaNote" class="delta-note" style="display: none;"></div>
         </div>
 
         <div class="metrics-line">
-          <div>
+          <div class="metric-box">
             <div class="metric-label">Jumlah foto</div>
             <div id="kpiImages" class="metric-val">-</div>
           </div>
-          <div>
-            <div class="metric-label">Total deteksi</div>
+          <div class="metric-box">
+            <div class="metric-label">Sensus pohon sawit</div>
             <div id="kpiDetections" class="metric-val">-</div>
           </div>
-          <div>
+          <div class="metric-box">
             <div class="metric-label">Foto ber-GPS</div>
             <div id="kpiGps" class="metric-val">-</div>
           </div>
-          <div>
+          <div class="metric-box">
             <div class="metric-label">Confidence</div>
             <div id="kpiConf" class="metric-val">0.25</div>
           </div>
         </div>
 
-        <div>
-          <div class="metric-label" style="margin-bottom: 10px;">Jumlah deteksi per kelas</div>
-          <div id="classList" class="class-list">
-            <span class="class-item">Jalankan analisis batch untuk melihat rincian kelas.</span>
+        <div class="analytics-split">
+          <div>
+            <div class="metric-label" style="margin-bottom: 8px;">Grafik batang sensus kesehatan</div>
+            <div id="barChart" class="bar-chart">
+              <span class="class-item">Jalankan analisis batch untuk melihat grafik batang.</span>
+            </div>
+            <div class="dist-bar-wrap" style="margin-top: 14px;">
+              <div id="distBar" class="dist-bar" role="img" aria-label="Distribusi proporsi kelas deteksi"></div>
+              <div id="classList" class="class-list"></div>
+            </div>
+          </div>
+
+          <div id="replantingCard" class="replanting-card">
+            <div class="replanting-top">
+              <span class="metric-label">Analisis replanting</span>
+              <span id="replantingLabel" class="status-label">Menunggu data</span>
+            </div>
+            <div id="replantingRatio" class="replanting-ratio">-</div>
+            <div class="bar-track">
+              <div id="replantingBar" class="bar-fill" style="width: 0%; background: var(--accent);"></div>
+            </div>
+            <p id="replantingMsg" class="replanting-msg">
+              Rasio area kosong dihitung dari estimasi kepadatan kernel (KDE) setelah batch dianalisis.
+            </p>
           </div>
         </div>
       </section>
@@ -513,19 +877,32 @@
 
     <section class="section-block" aria-labelledby="galleryTitle">
       <div class="section-top">
-        <h2 id="galleryTitle">Galeri bounding box</h2>
-        <p>Klik gambar untuk melihat ukuran penuh.</p>
+        <div>
+          <h2 id="galleryTitle">Galeri deteksi &amp; peta kepadatan</h2>
+          <p>Ganti tampilan antara penanda warna bounding box dan heatmap KDE (merah pekat = populasi terpadat).</p>
+        </div>
+        <div style="display: grid; gap: 8px; justify-items: end;">
+          <div id="legendRow" class="legend-row"></div>
+          <div class="heat-scale" aria-label="Skala kepadatan heatmap KDE">
+            <span>Rendah</span>
+            <span class="heat-gradient" aria-hidden="true"></span>
+            <span>Padat</span>
+          </div>
+        </div>
       </div>
       <div id="gallery" class="gallery-grid">
         <div class="empty-msg" style="grid-column: 1 / -1;">
-          Belum ada hasil foto. Unggah batch drone di atas atau pilih baris riwayat di bawah.
+          Belum ada hasil foto. Unggah batch drone di atas atau buka salah satu baris riwayat di bawah.
         </div>
       </div>
     </section>
 
     <section id="riwayat" class="section-block" aria-labelledby="historyTitle">
       <div class="section-top">
-        <h2 id="historyTitle">Riwayat komparasi periode</h2>
+        <div>
+          <h2 id="historyTitle">Riwayat komparasi periode</h2>
+          <p>Rekap deteksi tersimpan di backend/data/history.json.</p>
+        </div>
         <div class="table-tools">
           <label for="filterInput" class="visually-hidden">Filter riwayat</label>
           <input id="filterInput" type="text" placeholder="Cari afdeling, blok, periode..." />
@@ -566,7 +943,7 @@
 
   <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalCaption">
     <div class="modal-body">
-      <img id="modalImg" src="" alt="Preview hasil bounding box ukuran penuh" />
+      <img id="modalImg" src="" alt="Preview hasil deteksi ukuran penuh" />
       <div id="modalCaption" class="modal-caption"></div>
       <button id="closeModal" class="btn btn-outline btn-quiet" type="button">Tutup</button>
     </div>
@@ -590,6 +967,14 @@
     const refreshBtn = document.getElementById("refreshBtn");
     const filterInput = document.getElementById("filterInput");
     const galleryEl = document.getElementById("gallery");
+    const legendRow = document.getElementById("legendRow");
+    const distBar = document.getElementById("distBar");
+    const barChart = document.getElementById("barChart");
+    const replantingCard = document.getElementById("replantingCard");
+    const replantingLabel = document.getElementById("replantingLabel");
+    const replantingRatio = document.getElementById("replantingRatio");
+    const replantingBar = document.getElementById("replantingBar");
+    const replantingMsg = document.getElementById("replantingMsg");
     const historyBody = document.getElementById("historyBody");
     const imageModal = document.getElementById("imageModal");
     const modalImg = document.getElementById("modalImg");
@@ -597,6 +982,28 @@
     const closeModal = document.getElementById("closeModal");
 
     let allHistory = [];
+    let classColorMap = {
+      healthy: "#22c55e",
+      immature: "#38bdf8",
+      stressed: "#f59e0b",
+      unhealthy: "#ef4444",
+      Grass: "#a3e635",
+      "5": "#c084fc",
+    };
+
+    function getClassColor(cls) {
+      const key = String(cls ?? "").trim().toLowerCase();
+      return classColorMap[cls] || classColorMap[key] || "#94a3b8";
+    }
+
+    function renderLegend() {
+      const entries = Object.entries(classColorMap);
+      legendRow.innerHTML = entries
+        .map(([cls, color]) =>
+          `<span class="legend-item"><span class="class-swatch" style="background:${escapeHtml(color)}" aria-hidden="true"></span>${escapeHtml(cls)}</span>`
+        )
+        .join("");
+    }
 
     const now = new Date();
     document.getElementById("periode").value =
@@ -650,8 +1057,70 @@
         return `<span class="class-item">0 deteksi</span>`;
       }
       return entries
-        .map(([cls, count]) => `<span class="class-item">${escapeHtml(cls)}<strong>${count}</strong></span>`)
+        .map(([cls, count]) => {
+          const color = getClassColor(cls);
+          return `<span class="class-item"><span class="class-swatch" style="background:${escapeHtml(color)}" aria-hidden="true"></span>${escapeHtml(cls)}<strong>${count}</strong></span>`;
+        })
         .join("");
+    }
+
+    function renderDistBar(countsObj) {
+      const entries = Object.entries(countsObj || {}).sort((a, b) => b[1] - a[1]);
+      const total = entries.reduce((acc, [, n]) => acc + Number(n || 0), 0);
+      if (!total) {
+        distBar.innerHTML = "";
+        barChart.innerHTML = `<span class="class-item">0 deteksi pada batch ini.</span>`;
+        return;
+      }
+      distBar.innerHTML = entries
+        .map(([cls, count]) => {
+          const pct = (Number(count) / total) * 100;
+          const color = getClassColor(cls);
+          return `<div class="dist-seg" style="width:${pct.toFixed(2)}%;background:${escapeHtml(color)}" title="${escapeHtml(cls)}: ${count} (${pct.toFixed(1)}%)"></div>`;
+        })
+        .join("");
+
+      const maxCount = Math.max(...entries.map(([, n]) => Number(n || 0)), 1);
+      barChart.innerHTML = entries
+        .map(([cls, count]) => {
+          const pctOfTotal = (Number(count) / total) * 100;
+          const widthPct = (Number(count) / maxCount) * 100;
+          const color = getClassColor(cls);
+          return `
+            <div class="bar-row">
+              <span class="bar-label" title="${escapeHtml(cls)}">
+                <span class="class-swatch" style="background:${escapeHtml(color)}" aria-hidden="true"></span>
+                ${escapeHtml(cls)}
+              </span>
+              <span class="bar-track" aria-hidden="true">
+                <span class="bar-fill" style="display:block;width:${widthPct.toFixed(1)}%;background:${escapeHtml(color)}"></span>
+              </span>
+              <span class="bar-num">${count} (${pctOfTotal.toFixed(0)}%)</span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderReplanting(replanting) {
+      if (!replanting || typeof replanting.empty_area_ratio !== "number") {
+        replantingCard.className = "replanting-card";
+        replantingLabel.className = "status-label";
+        replantingLabel.textContent = "Data lama";
+        replantingRatio.textContent = "-";
+        replantingBar.style.width = "0%";
+        replantingMsg.textContent = "Batch ini disimpan sebelum fitur replanting aktif. Jalankan analisis baru untuk melihat rasio area kosong.";
+        return;
+      }
+      const sev = replanting.severity || "normal";
+      const ratio = Number(replanting.empty_area_ratio).toFixed(1);
+      replantingCard.className = `replanting-card ${sev}`;
+      replantingLabel.className = `status-label ${sev === "normal" ? "active" : sev === "warning" ? "planned" : "missing"}`;
+      replantingLabel.textContent = replanting.label || sev;
+      replantingRatio.textContent = `${ratio}% kosong`;
+      replantingBar.style.width = `${Math.min(100, Math.max(0, Number(ratio)))}%`;
+      replantingBar.style.background = sev === "critical" ? "var(--err)" : sev === "warning" ? "var(--accent)" : "var(--ok)";
+      replantingMsg.textContent = replanting.message || "";
     }
 
     async function checkHealth() {
@@ -659,6 +1128,10 @@
         const res = await fetch(`${API_BASE}/health`);
         if (!res.ok) throw new Error("offline");
         const data = await res.json();
+        if (data.color_map && typeof data.color_map === "object" && Object.keys(data.color_map).length) {
+          classColorMap = { ...data.color_map };
+          renderLegend();
+        }
 
         if (data.model_loaded) {
           apiStatus.className = "api-status ok";
@@ -676,7 +1149,7 @@
         apiStatus.className = "api-status err";
         apiStatusText.textContent = "API offline";
         showNotice(
-          `Tidak dapat terhubung ke ${API_BASE}. Jalankan backend dengan perintah: uvicorn app:app --reload di folder palmeye-web/backend.`,
+          `Tidak dapat terhubung ke ${API_BASE}. Jalankan backend dengan perintah: py -3.11 -m uvicorn app:app --app-dir backend --reload.`,
           "err"
         );
       }
@@ -687,13 +1160,16 @@
       document.getElementById("summaryMeta").textContent =
         `${record.afdeling}, ${record.blok}, periode ${record.periode} (${formatDate(record.timestamp)})`;
       document.getElementById("kpiImages").textContent = record.image_count ?? 0;
-      document.getElementById("kpiDetections").textContent = record.total_detections ?? 0;
+      document.getElementById("kpiDetections").textContent = record.total_palms ?? record.total_detections ?? 0;
       document.getElementById("kpiGps").textContent = `${record.gps_count ?? 0}/${record.image_count ?? 0}`;
       document.getElementById("kpiConf").textContent = Number(record.conf ?? 0.25).toFixed(2);
       document.getElementById("classList").innerHTML = renderClassList(record.total_per_class);
+      renderDistBar(record.total_per_class);
+      renderReplanting(record.replanting);
 
       const delta = record.delta_vs_previous;
       const deltaNote = document.getElementById("deltaNote");
+      deltaNote.style.display = "inline-block";
       if (delta) {
         const sign = delta.delta_total > 0 ? "+" : "";
         deltaNote.className = `delta-note ${delta.delta_total >= 0 ? "pos" : "neg"}`;
@@ -710,26 +1186,62 @@
       }
 
       galleryEl.innerHTML = items
-        .map((item) => {
-          const imgUrl = `${API_BASE}${item.output_url}`;
+        .map((item, idx) => {
+          const bboxUrl = `${API_BASE}${item.output_url}`;
+          const heatUrl = item.heatmap_url ? `${API_BASE}${item.heatmap_url}` : "";
+          const rep = item.replanting;
+          const emptyHtml = rep
+            ? `<span class="photo-empty-tag ${escapeHtml(rep.severity || "normal")}">Kosong ${Number(rep.empty_area_ratio).toFixed(1)}%</span>`
+            : "";
+          const toggleHtml = heatUrl
+            ? `<div class="view-toggle" role="group" aria-label="Pilih mode tampilan ${escapeHtml(item.filename)}">
+                 <button type="button" class="active" data-mode="bbox" data-src="${escapeHtml(bboxUrl)}" data-idx="${idx}">Deteksi</button>
+                 <button type="button" data-mode="heat" data-src="${escapeHtml(heatUrl)}" data-idx="${idx}">Heatmap</button>
+               </div>`
+            : "";
           return `
-            <article class="photo-item">
+            <article class="photo-item" data-card-idx="${idx}">
               <button
                 class="photo-btn"
                 type="button"
-                data-full="${escapeHtml(imgUrl)}"
+                data-full="${escapeHtml(bboxUrl)}"
                 data-caption="${escapeHtml(item.filename)} (${item.total_detections} deteksi)"
                 aria-label="Perbesar ${escapeHtml(item.filename)}"
               >
-                <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(item.filename)}" width="640" height="480" loading="lazy" />
+                <img src="${escapeHtml(bboxUrl)}" alt="${escapeHtml(item.filename)}" width="640" height="480" loading="lazy" />
               </button>
-              <div class="photo-name" title="${escapeHtml(item.filename)}">${escapeHtml(item.filename)}</div>
-              <div class="class-list">${renderClassList(item.counts_per_class)}</div>
-              <div class="photo-gps">${formatGps(item.gps)}</div>
+              <div class="photo-body">
+                <div class="photo-head">
+                  <div class="photo-name" title="${escapeHtml(item.filename)}">${escapeHtml(item.filename)}</div>
+                  <div class="photo-total">${item.palm_count ?? item.total_detections} pohon</div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  ${toggleHtml}
+                  ${emptyHtml}
+                </div>
+                <div class="class-list">${renderClassList(item.counts_per_class)}</div>
+                <div class="photo-foot">
+                  <span>${formatGps(item.gps)}</span>
+                </div>
+              </div>
             </article>
           `;
         })
         .join("");
+
+      galleryEl.querySelectorAll(".view-toggle button").forEach((tBtn) => {
+        tBtn.addEventListener("click", () => {
+          const card = galleryEl.querySelector(`[data-card-idx="${tBtn.dataset.idx}"]`);
+          if (!card) return;
+          const img = card.querySelector(".photo-btn img");
+          const photoBtn = card.querySelector(".photo-btn");
+          card.querySelectorAll(".view-toggle button").forEach((b) => b.classList.remove("active"));
+          tBtn.classList.add("active");
+          const nextSrc = tBtn.dataset.src;
+          img.src = nextSrc;
+          photoBtn.dataset.full = nextSrc;
+        });
+      });
 
       galleryEl.querySelectorAll(".photo-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -829,7 +1341,6 @@
         (files.length > 6 ? `<div>+${files.length - 6} foto lainnya</div>` : "");
     }
 
-    dropzone.addEventListener("click", () => fileInput.click());
     fileInput.addEventListener("change", updateFilePreview);
 
     ["dragenter", "dragover"].forEach((evt) => {
@@ -906,8 +1417,24 @@
       if (e.key === "Escape") imageModal.classList.remove("open");
     });
 
+    // Smooth cross-page navigation fallback when View Transitions API is unavailable
+    if (!("startViewTransition" in document)) {
+      document.querySelectorAll('a[href^="index.html"], a[href^="pengujian.html"]').forEach((link) => {
+        link.addEventListener("click", (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+          const href = link.getAttribute("href");
+          if (!href || href.startsWith("#")) return;
+          e.preventDefault();
+          document.body.classList.add("page-leaving");
+          setTimeout(() => { window.location.href = href; }, 140);
+        });
+      });
+    }
+
+    renderLegend();
     checkHealth();
     loadHistory(true);
   </script>
 </body>
+
 </html>
